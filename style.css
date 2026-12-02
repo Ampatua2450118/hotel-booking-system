@@ -1,0 +1,203 @@
+/* Styles for this case-study system */
+:root { color-scheme: light; }
+
+html {
+    min-height: 100%;
+    background: #f3f4f6;
+}
+
+/* The page is one centered white card */
+body {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 32px 28px;
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    color: #1f2937;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #1d4ed8;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08), 0 12px 28px -8px rgba(17, 24, 39, 0.12);
+}
+
+h1 {
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #111827;
+}
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Buttons */
+.btn,
+button {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #1d4ed8;
+    border-radius: 6px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.1);
+    transition: background 0.15s ease;
+}
+
+.btn:hover,
+button:hover {
+    border-color: #1e40af;
+    background: #1e40af;
+    text-decoration: none;
+}
+
+button + a { margin-left: 16px; color: #6b7280; }
+
+form[action="delete.php"] {
+    margin-top: 24px;
+    text-align: center;
+}
+
+form[action="delete.php"] button {
+    border-color: #b91c1c;
+    background: #b91c1c;
+}
+
+form[action="delete.php"] button:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
+/* Tables */
+table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 24px auto;
+    overflow-x: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:last-child th,
+tr:last-child td { border-bottom: 0; }
+
+th {
+    background: #f9fafb;
+    color: #374151;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) td { background: #fafafa; }
+tr:hover td { background: #eff6ff; }
+
+/* View / Edit / Delete links in the list */
+td:has(> a) { font-size: 0; }
+
+td:has(> a) a {
+    display: inline-block;
+    margin: 2px 3px;
+    padding: 4px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+td:has(> a) a:hover {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    text-decoration: none;
+}
+
+td a[href^="delete.php"] {
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+td a[href^="delete.php"]:hover {
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+/* Forms: a narrow centered column */
+form {
+    max-width: 440px;
+    margin: 24px auto 0;
+    text-align: left;
+}
+
+form p { margin: 0 0 18px; }
+form p:last-child { margin-bottom: 0; text-align: center; }
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+input,
+select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111827;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+}
+
+/* Error messages */
+ul {
+    max-width: 440px;
+    margin: 0 auto 8px;
+    padding: 12px 16px;
+    list-style: none;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    body { margin: 16px auto; padding: 22px 14px; }
+    th, td { padding: 10px 12px; }
+}
